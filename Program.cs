@@ -1,6 +1,8 @@
 using GymSystem_backend.Contexts;
 using GymSystem_backend.Repositories.Classes;
 using GymSystem_backend.Repositories.Interfaces;
+using GymSystem_backend.Services.Classes;
+using GymSystem_backend.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -23,6 +25,7 @@ namespace GymSystem_backend
 
             builder.Services.AddScoped<IPlanRepositories, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
 
             var app = builder.Build();
 
