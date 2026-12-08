@@ -1,13 +1,39 @@
+using GymSystem_backend.Contexts;
+using GymSystem_backend.Repositories.Classes;
+using GymSystem_backend.Repositories.Interfaces;
+using GymSystem_backend.Services.Classes;
+using GymSystem_backend.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+
 namespace GymSystem_backend
 {
     public class Program
     {
         public static void Main(string[] args)
         {
-            var builder = WebApplication.CreateBuilder(args);
+            WebApplicationBuilder appBuilder = WebApplication.CreateBuilder(args);
+            var builder = appBuilder;
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<GymDbContext>(Options =>
+            {
+                Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            }
+                );
+
+            builder.Services.AddScoped<IPlanRepositories, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepositry>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.CreateMap<Entities.Member, ViewModels.Member.MemberViewModel>();
+                //o.CreateMap<Entities.Member, ViewModels.Member.MemberDetailsViewModel>();
+                //o.CreateMap<Entities.Trainer, ViewModels.Trainer.TrainerViewModel>();
+            });
 
             var app = builder.Build();
 

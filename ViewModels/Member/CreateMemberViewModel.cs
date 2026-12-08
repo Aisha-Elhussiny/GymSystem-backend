@@ -1,0 +1,52 @@
+﻿using GymSystem_backend.Entities.Enum;
+using System.ComponentModel.DataAnnotations;
+
+namespace GymSystem_backend.ViewModels.Member
+{
+    public class CreateMemberViewModel
+    {
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "Name is required")]
+        [StringLength(50,MinimumLength =2, ErrorMessage = "Name must be between 2 and 50 characters")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]
+        public string Name { get; set; }
+        
+        [Required(ErrorMessage = "Email is required")]
+        [EmailAddress(ErrorMessage = "Invalid email Format")]
+        [StringLength(100, ErrorMessage = "Email must be less than 100 characters")]
+        [DataType(DataType.EmailAddress)]
+        public string Email { get; set; }
+
+        [Required(ErrorMessage = "Phone is required")]
+        [RegularExpression(@"^(010|011|012|015)\d{8}$", ErrorMessage = "Invalid phone number format")]
+        [DataType(DataType.PhoneNumber)]
+        public int Phone { get; set; } = default!;
+
+        [Required(ErrorMessage ="Gender is required")]
+        [EnumDataType(typeof(Gender), ErrorMessage = "Gender is required")]
+        public Gender Gender { get; set; } = default!;
+
+        [Required(ErrorMessage = "Date of birth is required")]
+        [DataType(DataType.Date, ErrorMessage = "Invalid date format")]
+        [Display(Name = "Date of Birth")]
+        public DateOnly DateOfBirth { get; set; } = default!;
+
+        [Required(ErrorMessage = "Building number is required")]
+        [Range(1,9000, ErrorMessage = "Building number must be between 1 and 9000")]
+        [Display(Name = "Building No. ")]
+        public int BuildingNumber { get; set; }
+
+
+        [Required(ErrorMessage = "Street is required")]
+        [StringLength(150,MinimumLength = 2, ErrorMessage = "Street must be between 2 and 150 characters")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Street can only contain letters and spaces")]
+        public string Street { get; set; } = default!;
+
+        [Required(ErrorMessage = "Country is required")]
+        [StringLength(100,MinimumLength =2, ErrorMessage = "Country must be between 2 and 100 characters")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Country can only contain letters and spaces")]
+        public string Country { get; set; } = default!;
+
+    }
+}
