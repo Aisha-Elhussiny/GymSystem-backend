@@ -50,5 +50,59 @@ namespace GymSystem_backend.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+        {
+            var member = await memberService.GetMemberToUpdateAsync(id, ct);
+            if (member == null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(member);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id , UpdateMemberViewModel updateMember ,CancellationToken ct =default)
+        {
+           if (!ModelState.IsValid)
+            {
+                return View(updateMember);
+            }
+            var result = await memberService.UpdateMemberAsync(id, updateMember, ct);
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to update member.");
+                return View(updateMember);
+            }
+            TempData["SuccessMessage"] = "Member updated successfully.";
+            return RedirectToAction(nameof(Index));
+        }
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id ,CancellationToken ct = default)
+        {
+            var memberVM =await memberService.GetMemberDetailsAsync(id, ct);
+            if(memberVM is null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(memberVM);
+        }
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct = default)
+        {
+            var result = await memberService.DeleteMemberAsync(id, ct);
+            if (!result)
+            {
+                TempData["ErrorMessage"] = "Failed to delete member.";
+               
+            }
+            else
+            TempData["SuccessMessage"] = "Member deleted successfully.";
+
+            return RedirectToAction(nameof(Index));
+
+        }
     }
 }

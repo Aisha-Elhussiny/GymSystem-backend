@@ -22,9 +22,17 @@ namespace GymSystem_backend.Repositories.Classes
             return await SaveAsync(ct);
         }
 
+     
+
         public async Task<bool> CheckEmailPhoneAsync(Expression<Func<Member, bool>> exp, CancellationToken ct = default)
         {
             return await dbContext.Members.AnyAsync(exp, ct);
+        }
+
+        public Task<int> DeleteAsync(Member member, CancellationToken ct = default)
+        {
+           dbContext.Members.Remove(member);
+            return SaveAsync(ct);
         }
 
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
@@ -36,6 +44,17 @@ namespace GymSystem_backend.Repositories.Classes
         {
             return await dbContext.Members.FindAsync(id, ct);
         }
+
+        public async Task<Member?> GetFirstOrDefault(Expression<Func<Member, bool>> exp, CancellationToken ct = default)
+        {
+            return await dbContext.Members.FirstOrDefaultAsync(exp, ct);
+        }
+
+        public async Task<int> UpdateAsync(Member entity, CancellationToken ct = default)
+        {
+           return await SaveAsync(ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct = default)
         {
             try
