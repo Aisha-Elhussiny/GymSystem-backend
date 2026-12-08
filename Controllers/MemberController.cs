@@ -1,4 +1,5 @@
 ﻿using GymSystem_backend.Services.Interfaces;
+using GymSystem_backend.ViewModels.Member;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymSystem_backend.Controllers
@@ -26,6 +27,28 @@ namespace GymSystem_backend.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return View(result);
+        }
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        public async Task<IActionResult> Create(CreateMemberViewModel NewMember , CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(NewMember);
+            }
+            var result =await memberService.AddAsync(NewMember, ct);
+            if(!result)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to add member.");
+                return View(NewMember);
+            }
+            TempData["SuccessMessage"] = "Member added successfully.";
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

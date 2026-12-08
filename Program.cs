@@ -28,6 +28,12 @@ namespace GymSystem_backend
             builder.Services.AddScoped<IMemberRepository, MemberRepositry>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.CreateMap<Entities.Member, ViewModels.Member.MemberViewModel>();
+                //o.CreateMap<Entities.Member, ViewModels.Member.MemberDetailsViewModel>();
+                //o.CreateMap<Entities.Trainer, ViewModels.Trainer.TrainerViewModel>();
+            });
 
             var app = builder.Build();
 
