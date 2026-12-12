@@ -21,7 +21,7 @@ namespace GymSystem_backend.ViewModels.Member
         [Required(ErrorMessage = "Phone is required")]
         [RegularExpression(@"^(010|011|012|015)\d{8}$", ErrorMessage = "Invalid phone number format")]
         [DataType(DataType.PhoneNumber)]
-        public int Phone { get; set; } = default!;
+        public string Phone { get; set; } = default!;
 
         [Required(ErrorMessage ="Gender is required")]
         [EnumDataType(typeof(Gender), ErrorMessage = "Gender is required")]

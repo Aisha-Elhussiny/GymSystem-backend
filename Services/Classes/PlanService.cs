@@ -49,26 +49,33 @@ namespace GymSystem_backend.Services.Classes
 
         }
 
-      
 
-        public async Task<bool> UpdatePlanAsync(int id, EditPlanViewModel Plan, CancellationToken ct = default)
+
+        public async Task<bool> UpdatePlanAsync(
+       int id, EditPlanViewModel Plan, CancellationToken ct = default)
         {
-            var dbPlan = await planRepo.GetByIdAsync(id ,ct);
+            var dbPlan = await planRepo.GetByIdAsync(id, ct);
 
-            if (dbPlan is null || !dbPlan.IsActive) return false;
+            if (dbPlan is null || !dbPlan.IsActive)
+                return false;
 
-            var HasMembership = await membershipRepo.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
-            if (HasMembership) return false;
+            var HasMembership = await membershipRepo.AnyAsync(
+                m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
 
-            Plan.Price = dbPlan.Price;
-            Plan.Description = dbPlan.Description;
-            Plan.DurationDays = dbPlan.DurationDays;
-            Plan.UpdatedAt = DateTime.Now;
+            if (HasMembership)
+                return false;
+
+            dbPlan.Price = Plan.Price;
+            dbPlan.Description = Plan.Description;
+            dbPlan.DurationDays = Plan.DurationDays;
+            dbPlan.UpdatedAt = DateTime.Now;
+
             var result = await planRepo.UpdataAsync(ct);
-            if (result > 0)return true;
+
+            if (result > 0)
+                return true;
+
             return false;
-
-
         }
         public async Task<bool> ToggleActivationAsync(int id, CancellationToken ct = default)
         {

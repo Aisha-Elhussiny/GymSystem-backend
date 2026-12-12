@@ -67,7 +67,7 @@
                         <div class="card-foot">
                             @if (plan.IsActive)
                             {
-                                <a class="btn-r btn-outline-r btn-sm-r  " asp-controller=Plans asp-action="Edit " asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
+                                <a class="btn-r btn-outline-r btn-sm-r  " asp-controller="Plan" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
                                 <form asp-action="ToggleStatus" asp-route-id="@plan.Id" method="post" style="flex:1;display:flex" data-confirm="Deactivate @plan.Name? It won't be available for new memberships.">
                                     <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i class="bi bi-pause-circle"></i> Deactivate</button>
                                 </form>

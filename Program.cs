@@ -1,4 +1,5 @@
 using GymSystem_backend.Contexts;
+using GymSystem_backend.Profiles;
 using GymSystem_backend.Repositories.Classes;
 using GymSystem_backend.Repositories.Interfaces;
 using GymSystem_backend.Services.Classes;
@@ -8,9 +9,11 @@ using Microsoft.Extensions.Options;
 
 namespace GymSystem_backend
 {
+    using GymSystem_backend.DataSeeding;
+    using GymSystem_backend.Profiles;
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             WebApplicationBuilder appBuilder = WebApplication.CreateBuilder(args);
             var builder = appBuilder;
@@ -28,14 +31,16 @@ namespace GymSystem_backend
             builder.Services.AddScoped<IMemberRepository, MemberRepositry>();
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddAutoMapper(o =>
             {
-                o.CreateMap<Entities.Member, ViewModels.Member.MemberViewModel>();
-                //o.CreateMap<Entities.Member, ViewModels.Member.MemberDetailsViewModel>();
-                //o.CreateMap<Entities.Trainer, ViewModels.Trainer.TrainerViewModel>();
+                o.AddProfile<MappingProfile>();
             });
 
             var app = builder.Build();
+
+            await app.MigrateAndSeed();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

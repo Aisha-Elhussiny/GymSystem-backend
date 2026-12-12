@@ -77,6 +77,8 @@ namespace GymSystem_backend.Controllers
             TempData["SuccessMessage"] = "Member updated successfully.";
             return RedirectToAction(nameof(Index));
         }
+
+
         [HttpGet]
         public async Task<IActionResult> Delete(int id ,CancellationToken ct = default)
         {
@@ -88,6 +90,8 @@ namespace GymSystem_backend.Controllers
             }
             return View(memberVM);
         }
+
+
         [HttpPost]
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct = default)

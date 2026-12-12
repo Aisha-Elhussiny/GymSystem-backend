@@ -16,7 +16,7 @@ namespace GymSystem_backend.ViewModels.Member
             [Required(ErrorMessage = "Phone number is required")]
             [RegularExpression(@"^(010|011|012|015)\d{8}$", ErrorMessage = "Phone number must be a valid Egyptian mobile number")]
             [DataType(DataType.PhoneNumber)]
-            public int Phone { get; set; } = default!;
+            public string Phone { get; set; } = default!;
 
 
             [Required(ErrorMessage = "Building number is required")]

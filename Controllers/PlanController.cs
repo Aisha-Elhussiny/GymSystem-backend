@@ -30,7 +30,7 @@ namespace GymSystem_backend.Controllers
         public async Task<IActionResult> Edit(int id , CancellationToken ct = default)
         {
 
-            var PlanVM = planService.GetPLanToUpdateAsync(id, ct);
+            var PlanVM =await planService.GetPLanToUpdateAsync(id, ct);
             if(PlanVM is null)
             {
                 TempData["ErrorMessage"] = "This Plan Cannot Be Updated !";
