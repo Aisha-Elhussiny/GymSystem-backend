@@ -33,6 +33,8 @@ namespace GymSystem_backend
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddAutoMapper(o =>
             {
                 o.AddProfile<MappingProfile>();

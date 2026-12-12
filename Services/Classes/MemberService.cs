@@ -8,13 +8,13 @@ namespace GymSystem_backend.Services.Classes
 {
     public class MemberService : IMemberService
     {
-        private readonly IMemberRepository memberRepo;
+        private readonly IGenericRepository<Member> memberRepo;
         private readonly IMapper mapper;
-        private readonly IMembershipRepository membershipRepo;
+        private readonly IGenericRepository<MemberShip> membershipRepo;
 
-        public MemberService(IMemberRepository MemberRepo , 
+        public MemberService(IGenericRepository<Member> MemberRepo , 
             IMapper Mapper,
-            IMembershipRepository MembershipRepo)
+            IGenericRepository<MemberShip> MembershipRepo)
         {
             memberRepo = MemberRepo;
             mapper = Mapper;
@@ -23,9 +23,9 @@ namespace GymSystem_backend.Services.Classes
 
         public async Task<bool> AddAsync(CreateMemberViewModel createMember, CancellationToken ct = default)
         {
-            if (await memberRepo.CheckEmailPhoneAsync(M => M.Email == createMember.Email)) 
+            if (await memberRepo.AnyAsync(M => M.Email == createMember.Email)) 
             return false;
-            if (await memberRepo.CheckEmailPhoneAsync(M => M.Phone == createMember.Phone)) 
+            if (await memberRepo.AnyAsync(M => M.Phone == createMember.Phone)) 
             return false;
 
             var member = mapper.Map<Member>(createMember);
@@ -49,7 +49,7 @@ namespace GymSystem_backend.Services.Classes
 
         public async Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default)
         {
-           var members =await memberRepo.GetAllMembersAsync(ct);
+           var members =await memberRepo.GetAllAsync(ct);
             var MemberVM = mapper.Map<IEnumerable<MemberViewModel>>(members);
             return MemberVM;
         }
@@ -91,9 +91,9 @@ namespace GymSystem_backend.Services.Classes
            var member = await memberRepo.GetFirstOrDefault(M => M.Id == id, ct);
             if (member is null)
             return false;
-            if (await memberRepo.CheckEmailPhoneAsync(M => M.Email == updateMember.Email && M.Id != id))
+            if (await memberRepo.AnyAsync(M => M.Email == updateMember.Email && M.Id != id))
                 return false;
-            if(await memberRepo.CheckEmailPhoneAsync(M => M.Phone == updateMember.Phone && M.Id != id))
+            if(await memberRepo.AnyAsync(M => M.Phone == updateMember.Phone && M.Id != id))
                 return false;
 
             mapper.Map(updateMember, member);

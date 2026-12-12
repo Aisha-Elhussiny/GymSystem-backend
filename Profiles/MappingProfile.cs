@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using GymSystem_backend.Entities;
 using GymSystem_backend.ViewModels.Member;
+using GymSystem_backend.ViewModels.MemberShip;
 using GymSystem_backend.ViewModels.Trainer;
 
 namespace GymSystem_backend.Profiles
@@ -11,6 +12,7 @@ namespace GymSystem_backend.Profiles
         {
             MemberMapping();
             TrainerMapping();
+            MemberShipMapping();
         }
 
         private void MemberMapping()
@@ -95,5 +97,18 @@ namespace GymSystem_backend.Profiles
                     D.Address.Country = S.Country;
                 });
         }
+        private void MemberShipMapping()
+        {
+            CreateMap<MemberShip, MemberShipViewModel>()
+                .ForMember(D => D.MemberName,
+                    opt => opt.MapFrom(S => S.Member.Name))
+                .ForMember(D => D.PlanName,
+                    opt => opt.MapFrom(S => S.Plan.Name));
+
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+
+
+        }   
     }
 }
