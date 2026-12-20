@@ -3,6 +3,7 @@ using GymSystem_backend.Entities;
 using GymSystem_backend.ViewModels.Member;
 using GymSystem_backend.ViewModels.MemberShip;
 using GymSystem_backend.ViewModels.Trainer;
+using GymSystem_backend.ViewModels.SessionViewModels;
 
 namespace GymSystem_backend.Profiles
 {
@@ -13,6 +14,7 @@ namespace GymSystem_backend.Profiles
             MemberMapping();
             TrainerMapping();
             MemberShipMapping();
+            SessionMapping();
         }
 
         private void MemberMapping()
@@ -109,6 +111,23 @@ namespace GymSystem_backend.Profiles
             CreateMap<Plan, PlanSelectListViewModel>();
 
 
-        }   
+        }
+        private void SessionMapping()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(D => D.TrainerName,
+                    opt => opt.MapFrom(S => S.Trainer.Name));
+
+            CreateMap<CreateSessionViewModel, Session>();
+
+            CreateMap<Session, UpdateSessionViewModel>();
+
+            CreateMap<UpdateSessionViewModel, Session>()
+                .ForMember(D => D.Capacity,
+                    opt => opt.Ignore());
+
+            CreateMap<Trainer, TrainerSelectViewModel>();
+        }
+
     }
 }

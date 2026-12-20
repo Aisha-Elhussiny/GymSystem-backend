@@ -16,7 +16,10 @@ namespace GymSystem_backend.Repositories.Classes
             this.dbContext = dbContext;
         }
 
-      
+        public Task<string?> GetPhotoAsync(int memberId, CancellationToken ct = default)
+        {
+            return dbContext.Members.AsNoTracking().Where(m => m.Id == memberId).Select(m => m.Photo).FirstOrDefaultAsync(ct);
+        }
     }
 }
     

@@ -34,9 +34,8 @@ namespace GymSystem_backend.Controllers
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> Create(
-       CreateMemberShipViewModel createmembership,
-       CancellationToken ct = default)
+        public async Task<IActionResult> Create( CreateMemberShipViewModel createmembership,
+                                                   CancellationToken ct = default)
         {
             if (ModelState.IsValid)
             {
@@ -64,6 +63,22 @@ namespace GymSystem_backend.Controllers
                 "Id", "Name");
 
             return View(createmembership);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Cancel(int id, CancellationToken ct = default)
+        {
+            var result = await memberShipService.CancelMemberShipAsync(id, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Membership canceled successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to cancel membership. Please try again.";
+            }
+          
+                return RedirectToAction("Index");
+       
         }
 
     }

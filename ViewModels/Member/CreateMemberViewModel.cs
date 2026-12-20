@@ -5,6 +5,7 @@ namespace GymSystem_backend.ViewModels.Member
 {
     public class CreateMemberViewModel
     {
+        public IFormFile PhotoFile { get; set; } 
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Name is required")]

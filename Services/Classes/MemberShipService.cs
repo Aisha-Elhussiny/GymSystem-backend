@@ -26,6 +26,24 @@ namespace GymSystem_backend.Services.Classes
             
         }
 
+        public async Task<bool> CancelMemberShipAsync(int membershipId, CancellationToken ct = default)
+        {
+           var membership = await membershipRepo.GetFirstOrDefault(m => m.Id == membershipId && m.EndDate > DateTime.Now, ct);
+            if (membership is null) return false;
+           
+           if(membership.StartDate > DateTime.Now)
+            {
+                return await membershipRepo.DeleteAsync(membership, ct) > 0;
+            }
+            else
+            {
+                membership.EndDate = DateTime.Now;
+                membership.UpdatedAt = DateTime.Now;
+                return await membershipRepo.UpdateAsync(membership, ct) > 0;
+            }
+
+        }
+
         public async Task<bool> CreateMemberShipAsync(CreateMemberShipViewModel createMembership, CancellationToken ct = default)
         {
             if(await membershipRepo.AnyAsync(m => m.MemberId == createMembership.MemberId,ct )) return false;

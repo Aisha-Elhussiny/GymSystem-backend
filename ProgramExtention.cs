@@ -6,6 +6,7 @@ namespace GymSystem_backend
 {
     public static class ProgramExtension
     {
+
         public static async Task<WebApplication> MigrateAndSeed(this WebApplication app)
         {
             using var scope = app.Services.CreateScope();
