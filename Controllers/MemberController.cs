@@ -1,5 +1,6 @@
 ﻿using GymSystem_backend.Services.Interfaces;
 using GymSystem_backend.ViewModels.Member;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymSystem_backend.Controllers
@@ -15,12 +16,14 @@ namespace GymSystem_backend.Controllers
             this.memberService = memberService;
             this.attachmentService = attachmentService;
         }
+        [AllowAnonymous]
         public async Task<IActionResult> Index(CancellationToken ct = default)
         {
             var result =await memberService.GetAllMemberAsync(ct);
             return View(result);
         }
 
+        [Authorize]
         public async Task<IActionResult> Details(int id , CancellationToken ct =default)
         {
             var result =await memberService.GetMemberDetailsAsync(id, ct);
@@ -31,11 +34,13 @@ namespace GymSystem_backend.Controllers
             }
             return View(result);
         }
+        [Authorize(Roles ="SuperAdmin")]
         [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
+
 
         public async Task<IActionResult> Create(CreateMemberViewModel NewMember , CancellationToken ct = default)
         {

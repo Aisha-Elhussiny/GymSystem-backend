@@ -1,13 +1,16 @@
 using GymSystem_backend.Models;
 using GymSystem_backend.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
 namespace GymSystem_backend.Controllers
 {
+    [Authorize]
     public class HomeController : Controller
     {
-        public ILogger<HomeController> _Logger;
+        
+        private readonly ILogger<HomeController> _Logger;
         private readonly IAnalyticalService analyticalService;
 
         public HomeController( ILogger<HomeController> logger,

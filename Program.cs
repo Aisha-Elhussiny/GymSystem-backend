@@ -10,7 +10,10 @@ using Microsoft.Extensions.Options;
 namespace GymSystem_backend
 {
     using GymSystem_backend.DataSeeding;
+    using GymSystem_backend.Entities.Identity;
     using GymSystem_backend.Profiles;
+    using Microsoft.AspNetCore.Identity;
+
     public class Program
     {
         public static async Task Main(string[] args)
@@ -34,7 +37,7 @@ namespace GymSystem_backend
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
 
-
+            
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
@@ -42,10 +45,21 @@ namespace GymSystem_backend
             builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddScoped<IAnalyticalService, AnalyticalService>();
+            builder.Services.AddScoped<IMailService, MailService>();
             builder.Services.AddAutoMapper(o =>
             {
                 o.AddProfile<MappingProfile>();
             });
+
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(config =>
+            {
+                config.User.RequireUniqueEmail = true;
+               
+                config.Lockout.MaxFailedAccessAttempts = 5;
+                config.Password.RequiredLength = 8;
+
+            })
+                .AddEntityFrameworkStores<GymDbContext>().AddDefaultTokenProviders();
 
             var app = builder.Build();
 
@@ -62,12 +76,14 @@ namespace GymSystem_backend
             app.UseHttpsRedirection();
             app.UseRouting();
 
+
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller=Account}/{action=Login}/{id?}")
                 .WithStaticAssets();
 
             app.Run();
