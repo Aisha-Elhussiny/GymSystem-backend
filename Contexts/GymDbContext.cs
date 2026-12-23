@@ -1,19 +1,27 @@
 ﻿using GymSystem_backend.Entities;
+using GymSystem_backend.Entities.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace GymSystem_backend.Contexts
 {
-    public class GymDbContext : DbContext
+    public class GymDbContext : IdentityDbContext<ApplicationUser>
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
             
-            optionsBuilder.UseSqlServer("Server=10.211.55.2,1434;Database=GymDb;User Id=sa;Password=Route@2026SQL;TrustServerCertificate=True;");
-
         }
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+
+        //    optionsBuilder.UseSqlServer("Server=10.211.55.2,1434;Database=GymDb;User Id=sa;Password=Route@2026SQL;TrustServerCertificate=True;");
+
+        //}
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
